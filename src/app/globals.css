@@ -1,5 +1,8 @@
 /* @import url("matrix-button.css"); */
 @import url("dark-theme-adjustments.css");
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root {
   --background: white;
@@ -83,9 +86,8 @@
 
       img {
         margin: auto auto;
-        border-radius: 2rem;
+        /* border-radius: 2rem; */
         box-shadow: 0 0 1rem white;
-        width: 3rem;
         height: auto;
       }
 
@@ -300,10 +302,10 @@
 
       /* responsive design of navigation */
       @media screen and (min-width: 768px) {
-        img {
+        /* img {
           width: 100px;
           height: 100px;
-        }
+        } */
 
         h1 {
           font-size: 3rem;
@@ -607,8 +609,7 @@ p {
     display: grid;
     grid-template-columns: auto 1fr;
     grid-template-rows: auto auto auto;
-    background-color: var(--blog-post-container-background-color);
-    padding: 3rem;
+    /* background-color: var(--blog-post-container-background-color); */
 
     h3 {
       grid-area: 1 / 1 / 2 / 2;

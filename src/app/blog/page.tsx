@@ -21,8 +21,8 @@ const BlogPost = ({
   linkUrl,
 }: BlogPostProps) => {
   return (
-    <article>
-      <h3>
+    <article className="rounded-xl border-b-blue-700 bg-blue-300 dark:bg-blue-900 m-5 p-5">
+      <h3 className="mt-0!">
         <Link href={linkUrl} prefetch={false}>
           {title}
         </Link>
@@ -40,6 +40,7 @@ const BlogPost = ({
       <Link href={linkUrl} className="thumbnail" prefetch={false}>
         {typeof thumbnailUrl === "string" && thumbnailUrl.length > 0 ? (
           <img
+            className="rounded-xl"
             src={thumbnailUrl}
             alt={title}
             // width={(150 * 4) / 3}

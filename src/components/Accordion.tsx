@@ -68,7 +68,7 @@ const Accordion = ({
             initial={index === 0}
             animate={{
               height: states[index] ? "auto" : 0,
-              borderWidth: states[index] ? 1 : 0,
+              // borderWidth: states[index] ? 1 : 0,
               opacity: states[index] ? 1 : 0,
             }}
             transition={{ duration: 0.3 }}
