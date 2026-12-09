@@ -716,3 +716,14 @@ div.patreon-link {
     }
   }
 }
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background-color: yellow;
+  z-index: 3;
+  transform-origin: 0 0;
+}

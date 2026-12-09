@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useScroll } from "framer-motion";
+import { motion, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-export const ProgressBar = ({}) => {
+export const ProgressBar = () => {
   const { scrollYProgress } = useScroll();
 
   // true if maximum width of device is 767px
@@ -27,17 +27,8 @@ export const ProgressBar = ({}) => {
   return (
     matches && (
       <motion.div
-        style={{
-          scaleX: scrollYProgress,
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 7,
-          originX: 0,
-          backgroundColor: "yellow",
-          zIndex: 3,
-        }}
+        style={{ scaleX: scrollYProgress }}
+        className="progress-bar"
       />
     )
   );

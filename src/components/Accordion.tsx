@@ -4,13 +4,12 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import cx from "classnames";
 
-const Accordion = ({
-  items,
-  headers,
-}: {
-  items: React.ReactNode[];
-  headers: string[];
-}) => {
+export type AccordionItem = {
+  heading: string;
+  content: React.ReactNode;
+};
+
+const Accordion = ({ items }: { items: AccordionItem[] }) => {
   const [states, setStates] = useState<boolean[]>([
     true,
     ...new Array(items.length - 1).fill(false),
@@ -55,7 +54,7 @@ const Accordion = ({
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
           >
-            <div>{headers[index]}</div>
+            <div>{item.heading}</div>
             <span
               className={cx("accordion-item-header-icon", {
                 "item-header-hovered": hoveredIndex === index,
@@ -74,7 +73,7 @@ const Accordion = ({
             transition={{ duration: 0.3 }}
             className="accordion-item-content-container"
           >
-            <div className="accordion-item-content">{item}</div>
+            <div className="accordion-item-content">{item.content}</div>
           </motion.div>
         </div>
       ))}
