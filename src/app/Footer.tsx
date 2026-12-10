@@ -1,9 +1,9 @@
-import GitHubIcon from "@/components/icons/GitHubIcon";
-import FacebookIcon from "@/components/icons/FacebookIcon";
 import {
   IconBrandGithub,
   IconBrandPatreon,
   IconBrandPaypal,
+  IconStarFilled,
+  IconBrandFacebook,
 } from "@tabler/icons-react";
 
 const Icon = ({ name }: { name: string }) => {
@@ -37,9 +37,9 @@ const Payment = ({
 
 const Footer = () => {
   return (
-    <footer className="list-footer">
-      <h3 className="text-center">Susține-mă:</h3>
-      <ul className="grid grid-cols-1 md:grid-cols-3 text-center justify-center">
+    <footer className="list-footer text-center">
+      <h3>Susține-mă:</h3>
+      <ul className="grid grid-cols-1 md:grid-cols-3 justify-center">
         <Payment href="https://www.paypal.biz/silviubogan">
           Donează/plătește prin{" "}
           <strong>
@@ -64,18 +64,19 @@ const Footer = () => {
       <p>
         Puteți lua legătura cu mine{" "}
         <a href="https://www.facebook.com/lprAqjj87310luLXY88V">
-          <FacebookIcon label="pe Facebook" />
+          <IconBrandFacebook size={32} className="inline" /> pe Facebook
         </a>{" "}
         pentru păreri, ajutor ori un site de Internet.
       </p>
       <p>
-        Raportați probleme ale site-ului (și dați-mi steluță!){" "}
+        Raportați probleme ale site-ului (și dați-mi{" "}
+        <IconStarFilled size={32} className="inline" /> steluță!){" "}
         <a href="https://github.com/silviubogan/home/issues/new">
-          <GitHubIcon label="pe GitHub" />
+          <IconBrandGithub size={32} className="inline" /> pe GitHub
         </a>
         .
       </p>
-      <p style={{ textAlign: "center" }}>© 2025-2026 Silviu Bogan</p>
+      <p>© 2025-2026 Silviu Bogan</p>
     </footer>
   );
 };
