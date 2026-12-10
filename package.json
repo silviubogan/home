@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@tabler/icons-react": "^3.56.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tsparticles/engine": "^4.2.0",
     "@tsparticles/react": "^4.2.0",
