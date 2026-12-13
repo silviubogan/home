@@ -6,6 +6,9 @@ import { useOnClickOutside } from "@/components/useOnClickOutside";
 import cx from "classnames";
 import { motion } from "framer-motion";
 
+import { IconSun, IconMoon, IconDeviceDesktop } from "@tabler/icons-react";
+import { twMerge } from "tailwind-merge";
+
 const variants = {
   hidden: {
     opacity: 0,
@@ -22,10 +25,20 @@ const variants = {
   },
 };
 
-const ButtonContent = ({ icon, label }: { icon: string; label: string }) => {
+const ButtonContent = ({
+  icon,
+  label,
+}: {
+  icon: "system" | "sun" | "moon";
+  label: string;
+}) => {
   return (
     <>
-      <div className="icon">{icon}</div>
+      <div>
+        {icon === "system" && <IconDeviceDesktop size={24} />}
+        {icon === "sun" && <IconSun size={24} />}
+        {icon === "moon" && <IconMoon size={24} />}
+      </div>
       <div
         className="label"
         style={{
@@ -87,26 +100,30 @@ export function ThemeSwitcher() {
           ref={ref2 as RefObject<HTMLUListElement>}
         >
           <li>
-            <button suppressHydrationWarning onClick={doSystem}>
-              <ButtonContent icon="😊" label="Sistem" />
+            <button
+              suppressHydrationWarning
+              onClick={doSystem}
+              className="gap-3"
+            >
+              <ButtonContent icon="system" label="Sistem" />
             </button>
           </li>
           <li>
             <button
               suppressHydrationWarning
-              className={theme === "light" ? "active" : ""}
+              className={twMerge("gap-3", theme === "light" ? "active" : "")}
               onClick={doLight}
             >
-              <ButtonContent icon="🌞" label="Lumină" />
+              <ButtonContent icon="sun" label="Lumină" />
             </button>
           </li>
           <li>
             <button
               suppressHydrationWarning
-              className={theme === "dark" ? "active" : ""}
+              className={twMerge("gap-3", theme === "dark" ? "active" : "")}
               onClick={doDark}
             >
-              <ButtonContent icon="🌛" label="Întuneric" />
+              <ButtonContent icon="moon" label="Întuneric" />
             </button>
           </li>
         </motion.ul>

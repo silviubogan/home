@@ -25,6 +25,7 @@
     "react-lite-youtube-embed": "^3.6.0",
     "react-photo-album": "^3.6.0",
     "react-use-anchor": "^1.1.8",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "yet-another-react-lightbox": "^3.32.0"
   },

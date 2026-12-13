@@ -10,25 +10,34 @@ import { Gallery } from "@/components/Gallery/Gallery";
 import { MyImages } from "@/lib/images";
 import Accordion from "@/components/Accordion";
 
-import GitHubIcon from "@/components/icons/GitHubIcon";
-import WikipediaIcon from "@/components/icons/WikipediaIcon";
-
 import React from "react";
 
+import { IconBrandGithub, IconBrandWikipedia } from "@tabler/icons-react";
+
+const Icon = ({ name }: { name: string }) => {
+  switch (name) {
+    case "github":
+      return <IconBrandGithub size={32} className="inline" />;
+    case "wikipedia":
+      return <IconBrandWikipedia size={32} className="inline" />;
+    default:
+      return null;
+  }
+};
 // am scris poezii, inclusiv optimiste, în exportul de pe Facebook și silviubogan.com
 
 export function MyHome({ images }: { images: MyImages }) {
   return (
     <main>
       <p>
-        Lucrez cu VS Code, Git, GitHub, React, Next.js, TypeScript, HTML, CSS,
-        Node.js, P/NPM, Volto.{" "}
-        <small>(În trecut cu foarte multe altele.)</small>
+        Lucrez cu VS Code, Git, GitHub, React, Next.js, React Router,
+        TypeScript, HTML, CSS, Tailwind, Node.js, P/NPM, Plone & Plone Aurora.{" "}
+        <small>(În trecut cu multe altele.)</small>
       </p>
       <p>
         Pe{" "}
         <a href="https://www.github.com/silviubogan">
-          <GitHubIcon label="GitHub" />
+          <Icon name="github" /> GitHub
         </a>{" "}
         am unele depozite interesante și contribuții.
       </p>
@@ -183,7 +192,7 @@ export function MyHome({ images }: { images: MyImages }) {
                 <p>
                   GitHub:{" "}
                   <a href="https://github.com/silviubogan/reminder-to-see">
-                    <GitHubIcon label="reminder-to-see" />
+                    <Icon name="github" /> reminder-to-see
                   </a>
                 </p>
                 <Gallery images={images.screenshot} />
@@ -257,7 +266,7 @@ export function MyHome({ images }: { images: MyImages }) {
               <p>
                 Vedeți profilul meu ro.wikipedia.org aici:{" "}
                 <a href="https://ro.wikipedia.org/wiki/Utilizator:Silviubogan">
-                  <WikipediaIcon label="Utilizator:Silviubogan" />
+                  <Icon name="wikipedia" /> Utilizator:Silviubogan
                 </a>
               </p>
             ),
